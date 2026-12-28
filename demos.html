@@ -160,13 +160,6 @@
   .btn { display:inline-block; padding:11px 22px; border-radius:999px; background:var(--teal); color:#fff; text-decoration:none; font-weight:700; font-size:.9rem; }
   .btn:hover { background:var(--teal-bright); }
   .note { color:var(--dim); font-size:.85rem; }
-
-  .gdpr { position:fixed; left:50%; transform:translateX(-50%); bottom:16px; max-width:740px; width:calc(100% - 32px); background:var(--navy); color:#dbe7f0; border-radius:14px; padding:14px 18px; font-size:.78rem; line-height:1.55; box-shadow:0 10px 30px rgba(14,42,71,.35); z-index:60; display:none; }
-  .gdpr.on { display:block; }
-  .gdpr button { background:var(--teal); border:0; color:#fff; border-radius:999px; padding:6px 16px; font-weight:700; cursor:pointer; margin-left:8px; }
-  .gdpr button:hover { background:var(--teal-bright); }
-  .favatar { border-radius:50%; vertical-align:-5px; margin-right:7px; }
-  .cop { color:var(--dim); font-size:.85rem; margin:0; }
 </style>
 </head>
 <body>
@@ -183,6 +176,7 @@
   <nav class="navbar">
     <a href="index.html"><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-2.5v9h-5v-6h-3v6h-5v-9H3z"/></svg>Home</a>
     <a href="github.html">GitHub</a>
+    <a href="projects/wellbeing-platform.html">Projects</a>
     <a href="demos.html" class="active" class="active">Demos</a>
     <a href="about.html">About</a>
   </nav>
@@ -234,17 +228,8 @@
   <p class="note">This page fills up as the repos go public and the demos get their own hosting. Ask me for a live walkthrough any time: the contact row is at the top.</p>
 </main>
 <footer>
-  <p class="cop"><img class="favatar" src="https://github.com/ikettunen.png" alt="" width="22" height="22"/>© 2026 Ilkka Kettunen</p>
+  <p>Designed &amp; built by <a href="https://github.com/ikettunen">Ilkka Kettunen</a> · Vantaa, Finland</p>
+  <p class="sm">ikettunen@gmail.com · +358 50 533 0879 · EU citizen, relocating to the Mediterranean</p>
 </footer>
-
-<div class="gdpr" id="gdpr">
-  <p style="margin:0">This site is hosted on GitHub Pages. The hosting provider (GitHub / Fastly) processes standard server logs — IP address, browser type, timestamp — for security and delivery. The site itself sets no cookies and runs no analytics; your acceptance is stored only in your own browser. <button id="gdprok">Accept</button></p>
-</div>
-<script>
-(function(){var b=document.getElementById('gdpr');if(!b)return;var show=false;
-try{show=!localStorage.getItem('gdpr-ok');}catch(e){show=true;}
-if(show)b.classList.add('on');
-document.getElementById('gdprok').onclick=function(){try{localStorage.setItem('gdpr-ok','1');}catch(e){}b.classList.remove('on');};})();
-</script>
 </body>
 </html>
