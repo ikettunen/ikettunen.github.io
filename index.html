@@ -166,6 +166,18 @@
   .gdpr .ghostb:hover { background:rgba(127,212,212,.12); }
   .favatar { border-radius:50%; vertical-align:-5px; margin-right:7px; }
   .cop { color:var(--dim); font-size:.85rem; margin:0; }
+
+  /* consent as centered modal (overrides bar styles) */
+  .gdpr { left:0; right:0; top:0; bottom:0; transform:none; width:auto; max-width:none;
+    padding:24px; display:none; align-items:center; justify-content:center;
+    background:rgba(10,31,51,.62); backdrop-filter:blur(3px); box-shadow:none; border-radius:0; }
+  .gdpr.on { display:flex; }
+  .gdpr > p { background:#0e2a47; border:1px solid #12a5a5; border-radius:14px; padding:26px 28px;
+    max-width:430px; width:100%; margin:0; box-shadow:0 24px 60px rgba(0,0,0,.5);
+    font-family:"JetBrains Mono", ui-monospace, "Cascadia Mono", monospace; font-size:.78rem; line-height:1.6; color:#dbe7f0; }
+  .gdpr b { color:#7fd4d4; }
+  .gdpr button { display:block; width:100%; margin:14px 0 0; padding:11px; font-family:inherit; font-size:.8rem; }
+  .gdpr .ghostb { margin:10px 0 0; }
 </style>
 <link rel="stylesheet" href="site-header.css" />
 </head>
