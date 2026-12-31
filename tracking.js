@@ -3,7 +3,7 @@
    events are queued in localStorage until you wire a backend (e.g. a small
    Lambda / GoatCounter-style endpoint). Set it, tracking starts working. */
 (function () {
-  var ENDPOINT = ""; // <-- Oracle Cloud collector, e.g. "http://<VM-IP>:8787/collect" (see tracking-collector/README.md)
+  var ENDPOINT = "http://152.70.53.183:8787/collect"; // Oracle Cloud collector (instance-20261223-1014, Amsterdam). TLS TODO: HTTPS page -> http endpoint is blocked as mixed content; add TLS (Caddy/Let's Encrypt) before expecting events.
   var KEY = "gdpr-ok", SID = "trk-sid", QUEUE = "trk-queue";
   var accepted = false;
   try { accepted = localStorage.getItem(KEY) === "1"; } catch (e) {}
