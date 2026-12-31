@@ -1,402 +1,44 @@
 <!doctype html>
-<!-- LAUNCH: this exact file = index.html of repo ikettunen.github.io (public).
-     The cover.jpg reference is replaced with a local file when pushing. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ilkka Kettunen — Project portfolio</title>
+<title>Ilkka Kettunen</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<meta name="robots" content="noindex" />
 <style>
   :root {
-    --navy:#0e2a47; --teal:#006d77; --teal-bright:#12a5a5; --teal-soft:#e6f4f4;
-    --bg:#ffffff; --line:#e3eaf2; --ink:#1a2433; --dim:#5b7185; --card:#f7fafc;
+    --navy:#0e2a47; --teal:#006d77; --teal-bright:#12a5a5;
+    --ink:#1a2433; --dim:#5b7185;
     font-family:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    -webkit-font-smoothing:antialiased;
   }
   * { box-sizing:border-box; }
   body {
-    margin:0; background:
+    margin:0; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:22px; padding:40px 20px; text-align:center; color:var(--ink);
+    background:
       radial-gradient(1100px 560px at 78% -12%, rgba(18,165,165,.10), transparent 60%),
       radial-gradient(900px 480px at -8% 108%, rgba(15,111,168,.08), transparent 55%),
-      var(--bg);
-    color:var(--ink); min-height:100vh; display:flex; flex-direction:column; align-items:center;
-    padding:44px 20px 40px; position:relative; overflow-x:hidden;
+      #ffffff;
   }
-  body::before {
-    content:""; position:fixed; inset:0; pointer-events:none; opacity:.5; z-index:0;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1 54 16v32L28 63 2 48V16zM28 65 54 80v32L28 127 2 112V80z' fill='none' stroke='%230e2a47' stroke-opacity='.045'/%3E%3C/svg%3E");
+  .logo { width:128px; height:128px; filter:drop-shadow(0 18px 30px rgba(14,42,71,.25)); }
+  h1 {
+    margin:0; font-size:clamp(1.6rem, 4vw, 2.1rem); letter-spacing:-.02em; font-weight:800;
+    background:linear-gradient(120deg, var(--navy) 40%, var(--teal)); -webkit-background-clip:text; background-clip:text; color:transparent;
   }
-  header, main, footer { position:relative; z-index:1; width:100%; display:flex; flex-direction:column; align-items:center; }
-  .kicker { font-size:.72rem; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:var(--teal-bright); margin:0 0 10px; }
-  h1 { font-size:clamp(1.7rem, 4vw, 2.3rem); margin:0 0 8px; letter-spacing:-.02em; font-weight:800;
-    background:linear-gradient(120deg, var(--navy) 40%, var(--teal)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .sub { color:var(--dim); margin:0 0 34px; font-size:.95rem; text-align:center; max-width:44rem; }
-
-  /* ---------- 3D stage ---------- */
-  .stage { width:100%; max-width:820px; height:470px; perspective:1500px; position:relative; touch-action:pan-y; }
-  .floor {
-    position:absolute; left:50%; bottom:64px; width:560px; height:90px; transform:translateX(-50%);
-    background:radial-gradient(ellipse at 50% 50%, rgba(14,42,71,.22), rgba(14,42,71,.1) 45%, transparent 70%);
-    filter:blur(14px); pointer-events:none;
+  p { margin:0; color:var(--dim); font-size:.95rem; }
+  .soon {
+    display:inline-block; margin-top:6px; padding:10px 22px; border-radius:999px;
+    border:1px solid #e3eaf2; background:#f7fafc; color:#9aa9b8;
+    font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    text-decoration:none; pointer-events:none; cursor:default;
   }
-  .nut { position:absolute; inset:0; margin:auto; width:0; height:0; transform-style:preserve-3d;
-    transition:transform .9s cubic-bezier(.2,.75,.2,1); }
-  .side {
-    position:absolute; left:-160px; top:-95px; width:320px; height:190px;
-    backface-visibility:hidden; cursor:pointer;
-    background:
-      linear-gradient(170deg, rgba(30,84,140,.9), rgba(13,40,67,.95)),
-      repeating-linear-gradient(90deg, transparent 0 15px, rgba(255,255,255,.025) 15px 17px);
-    border:1px solid rgba(255,255,255,.14);
-    border-left:3px solid rgba(18,165,165,.55);
-    border-radius:14px; padding:20px 22px; color:#eaf3fa;
-    display:flex; flex-direction:column; gap:6px;
-    box-shadow:0 24px 50px -22px rgba(14,42,71,.55), inset 0 1px 0 rgba(255,255,255,.08);
-  }
-  .side .num { font-size:.68rem; font-weight:800; letter-spacing:.18em; color:#7fd6d6; }
-  .side .t { font-weight:800; font-size:1.06rem; letter-spacing:-.01em; color:#fff; }
-  .side .stack { font-size:.72rem; color:#a8c4d8; font-weight:600; }
-  .side .one { margin-top:auto; font-size:.78rem; color:#cfe3ef; border-top:1px solid rgba(255,255,255,.12); padding-top:8px; }
-  .side.active { border-left-color:var(--teal-bright); box-shadow:0 26px 56px -20px rgba(18,165,165,.45), inset 0 1px 0 rgba(255,255,255,.1); }
-
-  .controls { display:flex; align-items:center; gap:16px; margin:8px 0 18px; }
-  .controls .nav {
-    width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:#fff;
-    font-size:1.25rem; color:var(--navy); cursor:pointer; transition:all .2s;
-  }
-  .controls .nav:hover { border-color:var(--teal-bright); color:var(--teal-bright); }
-  .dots { display:flex; gap:9px; }
-  .dot { width:11px; height:11px; border-radius:50%; border:1.5px solid #b9cbdc; background:#fff; padding:0; cursor:pointer; transition:all .25s; }
-  .dot.on { background:var(--teal-bright); border-color:var(--teal-bright); transform:scale(1.18); }
-
-  .detail { min-height:236px; max-width:640px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-  .detail .tag { font-size:.7rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--teal-bright); }
-  .detail h3 { margin:8px 0 8px; font-size:1.5rem; color:var(--navy); letter-spacing:-.01em; }
-  .detail p { margin:0; color:var(--dim); line-height:1.65; font-size:.94rem; max-width:36rem; }
-  .detail .openbtn {
-    margin-top:16px; display:inline-block; background:var(--navy); color:#fff; border:none; border-radius:12px;
-    padding:11px 22px; font:inherit; font-size:.85rem; font-weight:700; cursor:pointer; transition:all .2s;
-  }
-  .detail .openbtn:hover { background:var(--teal); }
-
-  /* ---------- modal project pages ---------- */
-  .overlay {
-    position:fixed; inset:0; z-index:50; display:none; align-items:flex-start; justify-content:center;
-    background:rgba(10,25,44,.55); backdrop-filter:blur(6px); overflow-y:auto; padding:36px 16px;
-  }
-  .overlay.on { display:flex; }
-  .modal {
-    background:#fff; border-radius:20px; max-width:880px; width:100%; position:relative;
-    box-shadow:0 40px 90px -30px rgba(8,20,38,.5); animation:mfade .35s ease;
-  }
-  @keyframes mfade { from { opacity:0; transform:translateY(14px);} to { opacity:1; transform:none;} }
-  .modal .close {
-    position:absolute; top:14px; right:16px; width:38px; height:38px; border-radius:50%;
-    border:1px solid var(--line); background:#fff; color:var(--navy); font-size:1.05rem; cursor:pointer; z-index:2;
-  }
-  .modal .close:hover { border-color:var(--teal-bright); color:var(--teal-bright); }
-  .cover {
-    width:100%; height:210px; border-radius:20px 20px 0 0; overflow:hidden;
-    background-image:
-      linear-gradient(180deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.88) 94%),
-      url("https://mistralaichatupprodswe.blob.core.windows.net/chat-images/assistant/d9/1c/ee/d91ceee4-1aaa-40e4-98d5-440f1f6038ee/905e0729-9ea5-4edb-bf5e-fa026bee08d4/2a97552d-1adb-4ccb-9a46-d4e7c6170d1f/project-pages-cover.jpg");
-    background-size:cover; background-position:center;
-  }
-  .mbody { padding:26px 34px 34px; }
-  .crumb { font-size:.7rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:var(--teal-bright); margin:0 0 8px; }
-  .mbody h2 { font-size:1.9rem; margin:0 0 6px; color:var(--navy); letter-spacing:-.02em; }
-  .one { color:var(--dim); font-size:1.02rem; margin:0 0 20px; }
-  .chips { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 24px; }
-  .chip { font-size:.72rem; font-weight:700; background:var(--teal-soft); color:var(--teal); border-radius:999px; padding:5px 12px; }
-  .hero { border:1px solid var(--line); border-radius:16px; padding:20px 24px; margin:0 0 22px;
-    background:linear-gradient(160deg, rgba(18,165,165,.05), rgba(14,42,71,.04)); }
-  .hero h3 { margin:0 0 8px; font-size:1rem; color:var(--navy); }
-  .hero p { margin:0; font-size:.9rem; color:#42506a; line-height:1.65; }
-  .facts { display:flex; gap:12px; flex-wrap:wrap; margin:0 0 24px; }
-  .fact { flex:1 1 140px; border:1px solid var(--line); border-radius:14px; padding:14px 16px; text-align:center; }
-  .fact b { display:block; font-size:1.4rem; color:var(--navy); letter-spacing:-.02em; }
-  .fact span { font-size:.68rem; color:var(--dim); font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
-  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:0 0 22px; }
-  .tile { border:1px solid var(--line); border-radius:14px; padding:16px 18px; background:var(--card); }
-  .tile h4 { margin:0 0 6px; font-size:.86rem; color:var(--navy); }
-  .tile p { margin:0; font-size:.8rem; color:var(--dim); line-height:1.55; }
-  .tile .ic { font-size:1.1rem; margin-bottom:6px; display:block; }
-  .cta { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
-  .btn { display:inline-block; border-radius:12px; padding:11px 20px; font-size:.84rem; font-weight:700;
-    background:var(--navy); color:#fff; border:1px solid var(--navy); text-decoration:none; transition:all .2s; }
-  .btn:hover { background:var(--teal); border-color:var(--teal); }
-  .btn.ghost { background:#fff; color:var(--navy); border:1px solid var(--line); }
-  .btn.ghost:hover { border-color:var(--teal-bright); }
-
-  footer { margin-top:34px; padding:20px 0 4px; text-align:center; }
-  footer p { margin:0; font-size:.82rem; color:var(--dim); }
-  footer a { color:var(--navy); font-weight:700; text-decoration:none; border-bottom:1.5px solid var(--teal-bright); }
-  footer .sm { font-size:.72rem; margin-top:6px; }
-
-  .name { font-size:1.35rem; font-weight:800; letter-spacing:.01em; margin:0 0 10px; color:var(--ink); }
-  .contact { display:flex; gap:18px 22px; flex-wrap:wrap; justify-content:center; margin:0 0 26px; }
-  .contact a { display:inline-flex; align-items:center; gap:7px; color:var(--teal); text-decoration:none;
-    font-size:.82rem; font-weight:600; }
-  .contact a:hover { color:var(--teal-bright); text-decoration:underline; }
-  .contact svg { width:15px; height:15px; fill:currentColor; flex:none; }
-
-  .avatar { width:88px; height:88px; border-radius:50%; border:3px solid var(--teal);
-    box-shadow:0 4px 18px rgba(14,42,71,.18); margin-bottom:14px; display:block; }
-
-  .navbar { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:6px 0 26px; }
-  .navbar a { display:inline-flex; align-items:center; gap:7px; padding:8px 18px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); text-decoration:none; font-size:.85rem; font-weight:600; }
-  .navbar a:hover { border-color:var(--teal); color:var(--teal); }
-  .navbar a.active { background:var(--navy); border-color:var(--navy); color:#fff; }
-  .navbar svg { width:14px; height:14px; fill:currentColor; }
-  .heroart { width:100%; max-width:980px; display:block; margin:0 auto 34px; border-radius:18px; border:1px solid var(--line); box-shadow:0 10px 30px rgba(14,42,71,.12); }
-  .page { max-width:880px; margin:0 auto; width:100%; }
-  .ptitle { font-size:1.7rem; margin:0 0 10px; }
-  .psub { color:var(--dim); max-width:660px; margin:0 auto 30px; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; margin:0 0 28px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; text-decoration:none; color:var(--ink); display:block; }
-  .card:hover { border-color:var(--teal); }
-  .card b { font-size:1rem; }
-  .card .st { color:var(--teal); font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
-  .card p { color:var(--dim); font-size:.85rem; margin:8px 0 0; }
-  .btn { display:inline-block; padding:11px 22px; border-radius:999px; background:var(--teal); color:#fff; text-decoration:none; font-weight:700; font-size:.9rem; }
-  .btn:hover { background:var(--teal-bright); }
-  .note { color:var(--dim); font-size:.85rem; }
-  .gdpr .ghostb { background:transparent; border:1px solid #7fd4d4; color:#7fd4d4; margin-left:8px; }
-  .gdpr .ghostb:hover { background:rgba(127,212,212,.12); }
-  .favatar { border-radius:50%; vertical-align:-5px; margin-right:7px; }
-  .cop { color:var(--dim); font-size:.85rem; margin:0; }
-
-  /* consent as centered modal (overrides bar styles) */
-  .gdpr { left:0; right:0; top:0; bottom:0; transform:none; width:auto; max-width:none;
-    padding:24px; display:none; align-items:center; justify-content:center;
-    background:rgba(10,31,51,.62); backdrop-filter:blur(3px); box-shadow:none; border-radius:0; }
-  .gdpr.on { display:flex; }
-  .gdpr > p { background:#0e2a47; border:1px solid #12a5a5; border-radius:14px; padding:26px 28px;
-    max-width:430px; width:100%; margin:0; box-shadow:0 24px 60px rgba(0,0,0,.5);
-    font-family:"JetBrains Mono", ui-monospace, "Cascadia Mono", monospace; font-size:.78rem; line-height:1.6; color:#dbe7f0; }
-  .gdpr b { color:#7fd4d4; }
-  .gdpr button { display:block; width:100%; margin:14px 0 0; padding:11px; font-family:inherit; font-size:.8rem; }
-  .gdpr .ghostb { margin:10px 0 0; }
 </style>
-<link rel="stylesheet" href="site-header.css" />
 </head>
 <body>
-
-<header>
-  <div class="topbar">
-    <div class="brand">
-      <img class="brand-avatar" src="https://github.com/ikettunen.png" alt="" width="72" height="72" />
-      <p class="brand-name">ikettunen</p>
-    </div>
-    <nav class="topnav" aria-label="Main">
-      <a href="index.html" class="active" aria-current="page">Home</a>
-      <a href="github.html">GitHub</a>
-      <a href="projects/wellbeing-platform.html">Projects</a>
-      <a href="demos.html">Demos</a>
-      <a href="about.html">About</a>
-    </nav>
-  </div>
-  <p class="contact">
-    <a href="https://wa.me/358505330879" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12 22a9.94 9.94 0 0 1-5.06-1.38l-3.55.92.93-3.47A9.94 9.94 0 0 1 2 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10z"/></svg><span>WhatsApp · +358 50 533 0879</span></a>
-    <a href="mailto:ikettunen@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span>ikettunen@gmail.com</span></a>
-    <a href="https://github.com/ikettunen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.06.78 2.14v3.17c0 .3.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>github.com/ikettunen</span></a>
-    <a href="https://www.linkedin.com/in/ikettunen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg><span>linkedin.com/in/ikettunen</span></a>
-  </p>
-  
-  <div class="photo-cover">
-    <div class="photo-cover-text">
-      <p class="photo-cover-line">chmod +x</p>
-      <p class="photo-cover-line">sharpen-blade.sh</p>
-      <div class="photo-cover-tag">AI Agent assisted workstyle</div>
-    </div>
-  </div>
-  <h1>Six projects, one platform</h1>
-  <p class="sub">A wellbeing platform built microservice by microservice — plus a mobile POS designed from five years of field experience. Click a side of the nut to open each project.</p>
-</header>
-
-<main>
-  <div class="stage" id="stage">
-    <div class="floor"></div>
-    <div class="nut" id="nut"></div>
-  </div>
-  <div class="controls">
-    <button class="nav" id="prev" aria-label="Previous">‹</button>
-    <div class="dots" id="dots"></div>
-    <button class="nav" id="next" aria-label="Next">›</button>
-  </div>
-  <div class="detail" id="detail"></div>
-</main>
-
-<footer>
-  <p class="cop"><img class="favatar" src="https://github.com/ikettunen.png" alt="" width="22" height="22"/>© 2026 ikettunen</p>
-</footer>
-
-<!-- modal -->
-<div class="overlay" id="overlay">
-  <article class="modal" id="modal">
-    <button class="close" id="close" aria-label="Close">✕</button>
-    <div class="cover"></div>
-    <div class="mbody" id="mbody"></div>
-  </article>
-</div>
-
-<script>
-  const projects = [
-    { n:"01", t:"wellbeing-platform", repo:"https://github.com/ikettunen/wellbeing-platform", stack:"Hub · TypeScript", one:"The entry point to everything",
-      d:"The hub that ties the platform together: architecture diagram, service map, tech decisions and the deployment story. Where a reviewer should start.",
-      crumbs:"Demos / 01 · Platform hub", chips:["TypeScript","Java","Go","AWS ECS","GitHub Actions"],
-      hero:["What this is","A wellbeing platform for nursing and homecare: api-gateway, auth, staff and care-plan services, FHIR-style backend, analytics and a shared component library. Each repo carries its own pipeline — a finished issue and an approved pull request deploy automatically."],
-      facts:[["13","microservices"],["~10k","automated tests"],["3","languages"],["100%","CI/CD coverage"]],
-      tiles:[
-        ["🧭","Architecture map","How the services relate, and why each boundary was drawn where it is — decisions documented as they were made."],
-        ["🔐","Security testing","Integration tests against auth and consent flows: positive and negative paths, tampered tokens, findings fixed and re-run."],
-        ["🚀","Deployment story","From pull request to a staged environment on AWS — what runs where, and how it stays green."],
-        ["🧪","Test pyramid","Gherkin, Selenium, Playwright, JUnit, Jest, PyTest — each layer guarding what the one below can't."]],
-      cta:["Architecture decisions (docs)"] },
-    { n:"02", t:"nurse-app", repo:"https://github.com/ikettunen/mobile-wellbeing-app", stack:"Flutter · Dart", one:"Speech-to-text in care",
-      d:"The Flutter client for nursing and homecare staff. Dictate notes hands-free — transcribed, previewed, filed against the right patient. Android and iOS, one codebase.",
-      crumbs:"Demos / 02 · Mobile client", chips:["Flutter","Dart","Android + iOS","Speech API"],
-      hero:["What this is","The Flutter client used by nurses and homecare staff. During a visit, dictate the note — it is transcribed, previewed, edited and attached to the right patient record. One codebase ships to both stores."],
-      facts:[["1","codebase"],["2","platforms"],["0","typing required"]],
-      tiles:[
-        ["🎙️","Dictation flow","Record, transcribe, review, save — designed for gloves-on, corridor-speed working conditions."],
-        ["🛜","Offline tolerance","Care doesn't wait for signal. Local queueing keeps the visit moving; sync catches up later."],
-        ["👥","Patient-safe targeting","Every note goes through explicit patient selection — no transcription lands on the wrong record."],
-        ["🎨","Shared design system","Uses the platform's shared component library, so the app matches the web UI family."]],
-      cta:["Try the demo credentials"] },
-    { n:"03", t:"staff-service", repo:"https://github.com/ikettunen/staff-service", stack:"Java · JUnit · CI", one:"The Java service",
-      d:"Staff and scheduling domain logic in plain Java, JUnit-tested, built on every push with GitHub Actions. The service a Java shop can read on a lunch break.",
-      crumbs:"Demos / 03 · Java service", chips:["Java","JUnit","GitHub Actions","Maven"],
-      hero:["What this is","The staff and scheduling backbone of the platform: roles, skills, shifts and the domain rules that decide who can be assigned where. Written for the reader first."],
-      facts:[["100%","builds on push"],["JUnit","coverage as habit"]],
-      tiles:[
-        ["📋","Domain model","Explicit entities and rules — the kind of code a reviewer can reason about without a whiteboard."],
-        ["🧪","Tested rules","Scheduling constraints are proven by tests, not comments. Edge cases named, not hidden."],
-        ["🔁","CI pipeline","Every push: build, test, package. A red build is a stopped line, not a suggestion."],
-        ["📚","Readable by design","Method names that tell the story, structure that survives a new team member."]],
-      cta:["CI runs (Actions badge)"] },
-    { n:"04", t:"care-plan-manager", repo:"https://github.com/ikettunen/care-plan-manager", stack:"AWS Lambda · S3", one:"Serverless care plans",
-      d:"Event-driven serverless layer: care plan documents land in S3, Lambda functions process, validate and schedule them. Scales to zero when idle.",
-      crumbs:"Demos / 04 · Serverless layer", chips:["AWS Lambda","S3","Event-driven","Node/TS"],
-      hero:["What this is","The serverless slice of the platform: care plan documents are stored in S3 and processed by Lambda functions that validate, schedule and route them. No servers to babysit; costs appear only when work happens."],
-      facts:[["0","servers to patch"],["∞","scales down"],["€","pay per event"]],
-      tiles:[
-        ["⚙️","Event flow","S3 event → validation function → scheduling function → downstream services. Each step small and observable."],
-        ["✅","Validation gates","Malformed or unsafe plans never reach scheduling — rejected with reasons, logged, traceable."],
-        ["📉","Cost story","The same pay-per-event thinking I apply to AI agent spend: usage measured, not assumed."],
-        ["🛡️","Least privilege","Functions scoped to the exact buckets and paths they need — nothing more."]],
-      cta:["Event flow diagram"] },
-    { n:"05", t:"e2e-execution", repo:"https://github.com/ikettunen/e2e-execution", stack:"TypeScript · Jest", one:"The chain, tested",
-      d:"End-to-end flows against the deployed stack: client → gateway → service → database. When it's green, the chain actually works.",
-      crumbs:"Demos / 05 · Test execution", chips:["TypeScript","Jest","Selenium","Playwright","Gherkin"],
-      hero:["What this is","End-to-end flows executed against deployed environments: client → gateway → service → database. Includes the platform's security test cases — authentication and consent flows attacked with intent, findings documented and fixed."],
-      facts:[["PASS/FAIL","staging reports"],["+/−","both paths tested"]],
-      tiles:[
-        ["🔗","Chain coverage","Not unit tests with extra steps — real requests through real deployments, asserting on real state."],
-        ["🧷","Security cases","Tampered tokens, wrong token types, unauthorized paths. Negative paths are first-class citizens."],
-        ["📄","Evidence culture","Cucumber/JUnit/HTML reports — findings get a case number, a fix, and a re-run."],
-        ["🟢","Definition of done","A feature is done when the chain is green — including the hostile tests."]],
-      cta:["See a staging report"] },
-    { n:"06", t:"pos", repo:"https://github.com/ikettunen/pos", stack:"AWS messaging", one:"Mobile POS, offline-first",
-      d:"A mobile point-of-sale built from five years of POS field experience. Sales queue through cloud messaging and reconcile when connectivity returns.",
-      crumbs:"Demos / 06 · Mobile POS", chips:["React Native","AWS messaging","Offline-first","Payments"],
-      hero:["What this is","A mobile POS that assumes connectivity will fail at the worst moment. Sales are taken and queued locally, flow through cloud messaging, and reconcile against the backend when the network returns. Every design choice traces to a real support ticket from years of POS field work."],
-      facts:[["100%","sellable offline"],["0","lost sales tolerated"],["1","design rule: survive reality"]],
-      tiles:[
-        ["📴","Offline queue","Transactions never block on the network. The UI tells the truth: queued, syncing, synced."],
-        ["⚖️","Reconciliation","When connection returns, local state and backend state must agree — money is never lost, duplicated or miscounted."],
-        ["💳","Terminal handling","Payment flows designed by someone who upgraded terminals in production restaurants — the failure modes are known, not imagined."],
-        ["🛠️","Built from tickets","Every feature answers a field failure I actually saw: mid-rush payment drops, offline chaos, hardware deaths."]],
-      cta:["Design notes: tickets → decisions"] },
-  ];
-
-  const N = projects.length, STEP = 360 / N, R = 277, TILT = -26;
-  const nut = document.getElementById("nut"), stage = document.getElementById("stage"),
-        dots = document.getElementById("dots"), detail = document.getElementById("detail"),
-        overlay = document.getElementById("overlay"), mbody = document.getElementById("mbody");
-
-  projects.forEach((p, i) => {
-    const f = document.createElement("div"); f.className = "side";
-    f.style.transform = `rotateY(${i * STEP}deg) translateZ(${R}px)`;
-    f.innerHTML = `<div class="num">${p.n}</div><div class="t">${p.t}</div><div class="stack">${p.stack}</div><div class="one">${p.one}</div>`;
-    f.addEventListener("click", () => { if (current === i) openModal(i); else rotateTo(i); });
-    nut.appendChild(f);
-    const d = document.createElement("button"); d.className = "dot";
-    d.addEventListener("click", () => rotateTo(i)); dots.appendChild(d);
-  });
-
-  let current = 0, angle = 0, timer = null, wob = 0;
-  const sides = [...nut.querySelectorAll(".side")], dotEls = [...dots.children];
-
-  function apply() { nut.style.transform = `rotateX(${TILT + Math.sin(wob / 40) * 2}deg) rotateY(${angle}deg)`; }
-  function rotateTo(i) {
-    current = (i + N) % N; angle = -current * STEP; apply(); show(current);
-  }
-  function show(i) {
-    current = (i + N) % N;
-    sides.forEach((f, k) => f.classList.toggle("active", k === current));
-    dotEls.forEach((d, k) => d.classList.toggle("on", k === current));
-    const p = projects[current];
-    detail.innerHTML = `<span class="tag">${p.n} · ${p.stack}</span><h3>${p.t}</h3><p>${p.d}</p>
-      <button class="openbtn" onclick="openModal(${current})">Open project page →</button>`;
-  }
-  function auto() { timer = setInterval(() => rotateTo(current + 1), 5000); }
-  function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
-  setInterval(() => { if (!timer) return; wob++; apply(); }, 60);
-
-  function openModal(i) {
-    stopAuto();
-    const p = projects[i];
-    mbody.innerHTML = `
-      <p class="crumb">${p.crumbs}</p>
-      <h2>${p.t}</h2>
-      <p class="one">${p.one}</p>
-      <div class="chips">${p.chips.map(c=>`<span class="chip">${c}</span>`).join("")}</div>
-      <div class="hero"><h3>${p.hero[0]}</h3><p>${p.hero[1]}</p></div>
-      <div class="facts">${p.facts.map(f=>`<div class="fact"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("")}</div>
-      <div class="tiles">${p.tiles.map(t=>`<div class="tile"><span class="ic">${t[0]}</span><h4>${t[1]}</h4><p>${t[2]}</p></div>`).join("")}</div>
-      <div class="cta"><a class="btn" href="${p.repo}" target="_blank" rel="noopener">Open the repo</a>
-      <a class="btn ghost" href="mailto:ikettunen@gmail.com?subject=${encodeURIComponent(p.t)}">${p.cta[0]}</a></div>`;
-    overlay.classList.add("on");
-    overlay.scrollTop = 0;
-  }
-  function closeModal() { overlay.classList.remove("on"); if (!timer) auto(); }
-  document.getElementById("close").onclick = closeModal;
-  overlay.addEventListener("click", e => { if (e.target === overlay) closeModal(); });
-  window.openModal = openModal;
-
-  document.getElementById("prev").onclick = () => rotateTo(current - 1);
-  document.getElementById("next").onclick = () => rotateTo(current + 1);
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape") closeModal();
-    if (overlay.classList.contains("on")) return;
-    if (e.key === "ArrowLeft") rotateTo(current - 1);
-    if (e.key === "ArrowRight") rotateTo(current + 1);
-  });
-  stage.addEventListener("mouseenter", stopAuto);
-  stage.addEventListener("mouseleave", () => { if (!timer) auto(); });
-
-  let dragX = null;
-  stage.addEventListener("pointerdown", e => dragX = e.clientX);
-  window.addEventListener("pointerup", e => {
-    if (dragX === null) return;
-    const dx = e.clientX - dragX; dragX = null;
-    if (Math.abs(dx) > 40) rotateTo(current + (dx < 0 ? 1 : -1));
-  });
-
-  show(0); auto();
-</script>
-<div class="gdpr" id="gdpr">
-  <p style="margin:0"><b>This site collects visitor data.</b> With your consent I record page views and clicks (what you open, and nothing else): timestamp, session id, page, referrer, screen size, time zone — to learn which projects people actually look at. No cookies, no third parties, no name or email; the choice is stored only in your browser and clearing site data withdraws it. Questions or a copy of your data: ikettunen@gmail.com. <button id="gdprok">Accept data collection</button><button id="gdprno" class="ghostb">Decline</button></p>
-</div>
-<script src="tracking.js"></script>
-<script>
-(function(){var b=document.getElementById('gdpr');if(!b)return;var st=null;
-try{st=localStorage.getItem('gdpr-ok');}catch(e){}
-if(st===null)b.classList.add('on');
-document.getElementById('gdprok').onclick=function(){if(window.__trackConsent)window.__trackConsent(true);b.classList.remove('on');};
-document.getElementById('gdprno').onclick=function(){if(window.__trackConsent)window.__trackConsent(false);b.classList.remove('on');};})();
-</script>
+  <img class="logo" src="favicon.svg" alt="Ilkka Kettunen logo" />
+  <h1>Ilkka Kettunen</h1>
+  <p>Full-stack developer &middot; Tampere</p>
+  <a class="soon" href="home.html" aria-disabled="true">Portfolio &mdash; coming soon</a>
 </body>
 </html>
