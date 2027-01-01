@@ -76,17 +76,7 @@
 <footer>
   <p class="cop"><img class="favatar" src="https://github.com/ikettunen.png" alt="" width="22" height="22"/>© 2026 ikettunen</p>
 </footer>
-<div class="gdpr" id="gdpr">
-  <p><b>This site collects visitor data.</b> With your consent I record page views and clicks (what you open, and nothing else): timestamp, session id, page, referrer, screen size, time zone — to learn which projects people actually look at. No cookies, no third parties, no name or email; the choice is stored only in your browser and clearing site data withdraws it. Questions or a copy of your data: ikettunen@gmail.com. <button id="gdprok">Accept data collection</button><button id="gdprno" class="ghostb">Decline</button></p>
-</div>
-<script src="tracking.js"></script>
-<script>
-(function(){var b=document.getElementById('gdpr');if(!b)return;var st=null;
-try{st=localStorage.getItem('gdpr-ok');}catch(e){}
-if(st===null)b.classList.add('on');
-document.getElementById('gdprok').onclick=function(){if(window.__trackConsent)window.__trackConsent(true);b.classList.remove('on');};
-document.getElementById('gdprno').onclick=function(){if(window.__trackConsent)window.__trackConsent(false);b.classList.remove('on');};})();
-</script>
+<script src="../tracking.js"></script>
 
 </body>
 </html>

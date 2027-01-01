@@ -72,18 +72,22 @@ footer a { color:var(--navy); font-weight:700; text-decoration:none; border-bott
 .favatar { border-radius:50%; vertical-align:-5px; margin-right:7px; }
 .cop { color:var(--dim); font-size:.85rem; margin:0; }
 
-/* ---------- visitor data consent ---------- */
-.gdpr { left:0; right:0; top:0; bottom:0; transform:none; width:auto; max-width:none;
-  padding:24px; display:none; align-items:center; justify-content:center;
-  background:rgba(10,31,51,.62); backdrop-filter:blur(3px); box-shadow:none; border-radius:0; }
-.gdpr.on { display:flex; }
-.gdpr > p { background:#0e2a47; border:1px solid #12a5a5; border-radius:14px; padding:26px 28px;
-  max-width:430px; width:100%; margin:0; box-shadow:0 24px 60px rgba(0,0,0,.5);
-  font-family:"JetBrains Mono", ui-monospace, "Cascadia Mono", monospace; font-size:.78rem; line-height:1.6; color:#dbe7f0; }
-.gdpr b { color:#7fd4d4; }
-.gdpr button { display:block; width:100%; margin:14px 0 0; padding:11px; font-family:inherit; font-size:.8rem; }
-.gdpr .ghostb { margin:10px 0 0; background:transparent; border:1px solid #7fd4d4; color:#7fd4d4; }
-.gdpr .ghostb:hover { background:rgba(127,212,212,.12); }
+/* ---------- visitor data consent (built by tracking.js) ---------- */
+.consent { width:calc(100% - 32px); max-width:460px; max-height:calc(100% - 32px); padding:26px 28px; overflow-y:auto;
+  background:#0e2a47; color:#dbe7f0; border:1px solid #12a5a5; border-radius:14px; box-shadow:0 24px 60px rgba(0,0,0,.5);
+  font-family:var(--mono); font-size:.8rem; line-height:1.55; }
+.consent::backdrop { background:rgba(10,31,51,.62); backdrop-filter:blur(3px); }
+.consent h2 { margin:0; font-size:1rem; color:#7fd4d4; }
+.consent p { margin:10px 0 0; }
+.consent fieldset { margin:14px 0 0; padding:0; border:0; }
+.consent legend { padding:0; font-weight:700; color:#7fd4d4; }
+.consent label { display:flex; gap:10px; align-items:center; padding:5px 0; cursor:pointer; }
+.consent input { flex:none; width:18px; height:18px; margin:0; accent-color:var(--teal-bright); }
+.consent button { display:block; width:100%; margin-top:10px; padding:11px; font:inherit; background:transparent; color:#7fd4d4; border:1px solid #7fd4d4; border-radius:8px; cursor:pointer; }
+.consent fieldset + button { margin-top:16px; }
+.consent button:hover { background:rgba(127,212,212,.14); }
+.consent :focus-visible { outline:2px solid #fff; outline-offset:2px; }
+.consent-open { margin-top:8px; padding:6px; background:none; border:0; color:var(--dim); font:inherit; font-size:.82rem; text-decoration:underline; cursor:pointer; }
 
 /* ---------- small screens ---------- */
 @media (max-width:780px) {
