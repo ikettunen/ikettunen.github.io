@@ -1,0 +1,10 @@
+/* About page. */
+.svcs { max-width:760px; margin:0 auto 30px; text-align:left; }
+.svc { display:flex; gap:26px; align-items:center; margin:0 0 38px; }
+.svc.rev { flex-direction:row-reverse; }
+.svcimg-wrap { flex:none; width:170px; }
+.svcimg { width:100%; height:auto; border-radius:12px; border:1px solid var(--line); box-shadow:0 6px 18px rgba(14,42,71,.10); display:block; }
+.svctext h2 { font-size:1.15rem; margin:0 0 10px; color:var(--ink); }
+.svctext p { color:var(--dim); line-height:1.65; margin:0; font-size:.92rem; }
+@media (max-width:640px){ .svc,.svc.rev{flex-direction:column;} .svcimg-wrap{width:100%;} .svc.rev .svctext{order:2;} }
+.cv { margin-top:8px; }
