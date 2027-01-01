@@ -1,0 +1,29 @@
+/* github.html — repo cards, GitHub-flavored */
+.repo-list { display:flex; flex-direction:column; gap:16px; width:100%; max-width:980px; margin:0 auto; }
+.repo-card {
+  display:flex; align-items:center; justify-content:space-between; gap:20px;
+  border:1px solid #d0d7de; border-radius:6px; background:#ffffff;
+  padding:16px 20px; text-align:left;
+}
+.repo-main { min-width:0; }
+.repo-title { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.repo-name { font-size:1.05rem; font-weight:600; color:#0969da; text-decoration:none; }
+.repo-name:hover { text-decoration:underline; }
+.badge {
+  font-size:.68rem; font-weight:600; color:#57606a;
+  border:1px solid #d0d7de; border-radius:2em; padding:1px 8px;
+}
+.repo-desc { margin:6px 0 10px; color:#57606a; font-size:.88rem; line-height:1.5; }
+.repo-meta { display:flex; gap:16px; align-items:center; }
+.lang { display:inline-flex; align-items:center; gap:6px; font-size:.78rem; color:#57606a; }
+.dot { width:12px; height:12px; border-radius:50%; display:inline-block; }
+.repo-action { flex-shrink:0; }
+.btn-collab {
+  display:inline-block; background:#1f883d; color:#fff; text-decoration:none;
+  font-size:.82rem; font-weight:600; padding:7px 16px; border-radius:6px;
+  border:1px solid rgba(31,35,40,.15); white-space:nowrap;
+}
+.btn-collab:hover { background:#1a7f37; }
+@media (max-width:640px) {
+  .repo-card { flex-direction:column; align-items:flex-start; }
+}
