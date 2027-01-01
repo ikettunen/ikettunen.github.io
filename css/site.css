@@ -1,0 +1,102 @@
+/* Shared by every page except the front page (index.css). Each page adds its own file after this one. */
+@font-face { font-family:"JetBrains Mono"; src:url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight:100 800; font-display:swap; }
+
+:root {
+  --navy:#0e2a47; --teal:#006d77; --teal-bright:#12a5a5; --teal-soft:#e6f4f4;
+  --bg:#ffffff; --line:#e3eaf2; --ink:#1a2433; --dim:#5b7185; --card:#f7fafc;
+  --mono:"JetBrains Mono", "Fira Code", Menlo, Consolas, "Courier New", monospace;
+  font-family:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:
+    radial-gradient(1100px 560px at 78% -12%, rgba(18,165,165,.10), transparent 60%),
+    radial-gradient(900px 480px at -8% 108%, rgba(15,111,168,.08), transparent 55%),
+    var(--bg);
+  color:var(--ink); min-height:100vh; display:flex; flex-direction:column; align-items:center;
+  padding:44px 20px 40px; position:relative; overflow-x:hidden;
+}
+body::before {
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.5; z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1 54 16v32L28 63 2 48V16zM28 65 54 80v32L28 127 2 112V80z' fill='none' stroke='%230e2a47' stroke-opacity='.045'/%3E%3C/svg%3E");
+}
+header, main, footer { position:relative; z-index:1; width:100%; display:flex; flex-direction:column; align-items:center; }
+h1 { font-size:clamp(1.7rem, 4vw, 2.3rem); margin:0 0 8px; letter-spacing:-.02em; font-weight:800;
+  background:linear-gradient(120deg, var(--navy) 40%, var(--teal)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.sub { color:var(--dim); margin:0 0 34px; font-size:.95rem; text-align:center; max-width:44rem; }
+
+/* ---------- top bar ---------- */
+.topbar { width:100%; max-width:980px; margin:0 auto 16px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.brand { display:flex; align-items:center; gap:16px; }
+.brand-avatar { width:72px; height:72px; flex:none; border-radius:50%; border:3px solid var(--teal); box-shadow:0 4px 18px rgba(14,42,71,.18); }
+.brand-name { margin:0; font-family:var(--mono); font-size:2rem; font-weight:700; line-height:1.2; letter-spacing:-.02em; color:var(--navy); white-space:nowrap; }
+
+/* terminal prompt and cursor are decorative, so they live in CSS only */
+.brand-name::before, .photo-cover-line::before { content:"> "; color:var(--teal-bright); }
+.brand-name::after, .photo-cover-line:last-of-type::after { content:"_"; color:var(--teal-bright); animation:cursor-blink 1.1s steps(1) infinite; }
+@keyframes cursor-blink { 50% { opacity:0; } }
+
+.topnav { display:flex; align-items:center; white-space:nowrap; font-size:.68rem; font-weight:600; }
+.topnav a { color:var(--ink); text-decoration:none; }
+.topnav a:hover, .topnav a.active { color:var(--teal); }
+.topnav a.active { font-weight:800; }
+.topnav a + a::before { content:"-"; display:inline-block; margin:0 8px; color:var(--dim); font-weight:400; }
+
+.topbar + .contact { width:100%; max-width:980px; justify-content:flex-start; }
+
+/* ---------- contact row, footer ---------- */
+.contact { display:flex; gap:18px 22px; flex-wrap:wrap; justify-content:center; margin:0 0 26px; }
+.contact a { display:inline-flex; align-items:center; gap:7px; color:var(--teal); text-decoration:none;
+  font-size:.82rem; font-weight:600; }
+.contact a:hover { color:var(--teal-bright); text-decoration:underline; }
+.contact svg { width:15px; height:15px; fill:currentColor; flex:none; }
+footer { margin-top:34px; padding:20px 0 4px; text-align:center; }
+footer p { margin:0; font-size:.82rem; color:var(--dim); }
+footer a { color:var(--navy); font-weight:700; text-decoration:none; border-bottom:1.5px solid var(--teal-bright); }
+
+/* ---------- content ---------- */
+.heroart { width:100%; max-width:980px; display:block; margin:0 auto 34px; border-radius:18px; border:1px solid var(--line); box-shadow:0 10px 30px rgba(14,42,71,.12); }
+.page { max-width:880px; margin:0 auto; width:100%; }
+.ptitle { font-size:1.7rem; margin:0 0 10px; }
+.psub { color:var(--dim); max-width:660px; margin:0 auto 30px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; margin:0 0 28px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; text-decoration:none; color:var(--ink); display:block; }
+.card:hover { border-color:var(--teal); }
+.card b { font-size:1rem; }
+.card .st { color:var(--teal); font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+.card p { color:var(--dim); font-size:.85rem; margin:8px 0 0; }
+.btn { display:inline-block; padding:11px 22px; border:1px solid var(--navy); border-radius:999px; background:var(--teal); color:#fff; text-decoration:none; font-weight:700; font-size:.9rem; transition:all .2s; }
+.btn:hover { background:var(--teal-bright); border-color:var(--teal); }
+.note { color:var(--dim); font-size:.85rem; }
+.favatar { border-radius:50%; vertical-align:-5px; margin-right:7px; }
+.cop { color:var(--dim); font-size:.85rem; margin:0; }
+
+/* ---------- visitor data consent (built by tracking.js) ---------- */
+.consent { width:calc(100% - 32px); max-width:460px; max-height:calc(100% - 32px); padding:26px 28px; overflow-y:auto;
+  background:#0e2a47; color:#dbe7f0; border:1px solid #12a5a5; border-radius:14px; box-shadow:0 24px 60px rgba(0,0,0,.5);
+  font-family:var(--mono); font-size:.8rem; line-height:1.55; }
+.consent::backdrop { background:rgba(10,31,51,.62); backdrop-filter:blur(3px); }
+.consent h2 { margin:0; font-size:1rem; color:#7fd4d4; }
+.consent p { margin:10px 0 0; }
+.consent fieldset { margin:14px 0 0; padding:0; border:0; }
+.consent legend { padding:0; font-weight:700; color:#7fd4d4; }
+.consent label { display:flex; gap:10px; align-items:center; padding:5px 0; cursor:pointer; }
+.consent input { flex:none; width:18px; height:18px; margin:0; accent-color:var(--teal-bright); }
+.consent button { display:block; width:100%; margin-top:10px; padding:11px; font:inherit; background:transparent; color:#7fd4d4; border:1px solid #7fd4d4; border-radius:8px; cursor:pointer; }
+.consent fieldset + button { margin-top:16px; }
+.consent button:hover { background:rgba(127,212,212,.14); }
+.consent :focus-visible { outline:2px solid #fff; outline-offset:2px; }
+.consent-open { margin-top:8px; padding:6px; background:none; border:0; color:var(--dim); font:inherit; font-size:.82rem; text-decoration:underline; cursor:pointer; }
+
+/* ---------- small screens ---------- */
+@media (max-width:780px) {
+  .topbar { flex-direction:column; gap:14px; }
+  .topbar + .contact { justify-content:center; }
+}
+@media (max-width:480px) {
+  .brand { gap:12px; }
+  .brand-avatar { width:56px; height:56px; }
+  .brand-name { font-size:1.35rem; }
+}
+@media (prefers-reduced-motion:reduce) { .brand-name::after, .photo-cover-line::after { animation:none !important; } }

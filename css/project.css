@@ -1,0 +1,25 @@
+/* Project pages. */
+.cover { position:relative; width:100%; max-width:980px; margin:0 auto 8px; }
+.cover svg { width:100%; height:auto; display:block; border-radius:18px; border:1px solid var(--line); box-shadow:0 10px 30px rgba(14,42,71,.12); }
+.postit { position:absolute; right:22px; bottom:-26px; width:250px; background:#fff3a3; color:#4a3f10;
+  padding:16px 18px 18px; box-shadow:0 8px 20px rgba(40,30,0,.28); transform:rotate(-2.5deg);
+  font-family:"Segoe Print","Comic Sans MS",cursive,serif; font-size:.82rem; line-height:1.5; border-radius:2px; z-index:5; }
+.postit::before { content:""; display:block; position:absolute; top:-10px; left:50%; width:74px; height:20px;
+  background:rgba(255,255,255,.55); transform:translateX(-50%) rotate(-1deg); }
+.postit b { display:block; margin-bottom:6px; font-size:.85rem; }
+.phead { max-width:880px; margin:56px auto 6px; }
+.phead h1 { font-size:1.8rem; margin:0 0 10px; }
+.phead .lead { color:var(--dim); line-height:1.65; max-width:680px; }
+.psec { max-width:880px; margin:34px auto 0; text-align:left; }
+.psec h3 { font-size:1.02rem; margin:0 0 12px; color:var(--ink); }
+.psec .note { margin-top:10px; }
+.doclist { list-style:none; padding:0; margin:0 0 10px; }
+.doclist li { padding:7px 0; border-bottom:1px solid var(--line); font-size:.88rem; }
+.doclist a { color:var(--teal); text-decoration:none; font-weight:600; }
+.doclist a:hover { text-decoration:underline; }
+.doclist .wh { color:var(--dim); }
+.repochips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px; }
+.repochips a { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:6px 14px;
+  font-size:.78rem; font-weight:700; color:var(--ink); text-decoration:none; font-family:ui-monospace,monospace; }
+.repochips a:hover { border-color:var(--teal); color:var(--teal); }
+@media (max-width:640px){ .postit { position:static; width:auto; margin:14px auto 0; transform:rotate(-1.5deg); } }
